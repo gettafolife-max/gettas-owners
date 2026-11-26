@@ -19,10 +19,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.getenv(
-    "SECRET_KEY",
-    "change-this-secret-key-before-production"
-)
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
 database_url = os.getenv("DATABASE_URL", "sqlite:///owners.db")
 
@@ -915,11 +912,6 @@ def create_default_admin():
         "admin@gettas.ge"
     ).lower()
 
-    admin_password = os.getenv(
-        "ADMIN_PASSWORD",
-        "admin123"
-    )
-
     existing_admin = User.query.filter_by(
         email=admin_email
     ).first()
@@ -933,9 +925,7 @@ def create_default_admin():
         role="admin",
     )
 
-    admin.set_password(
-        admin_password
-    )
+    admin.set_password(os.environ["ADMIN_PASSWORD"])
 
     db.session.add(admin)
     db.session.commit()
